@@ -77,5 +77,29 @@
   <script src="js/player.js"></script>
   <script src="js/book.js"></script>
   <script src="js/fx.js"></script>
+<!-- Sello CERICE 360 (mini-sello flotante, descartable) -->
+<div id="c360-sello" hidden>
+  <a href="https://cerice360.com/servicios?ref=cabanalaribera" target="_blank" rel="noopener" aria-label="Sitio creado por CERICE 360 — ver servicios">
+    <span class="c360-dot" aria-hidden="true"></span><span class="c360-txt">por&nbsp;<b>CERICE&#8239;360</b></span>
+  </a>
+  <button type="button" id="c360-x" aria-label="Ocultar sello">&times;</button>
+</div>
+<style>
+#c360-sello{position:fixed;left:14px;bottom:96px;z-index:2147483000;display:flex;align-items:center;gap:2px;padding:6px 8px 6px 11px;font:600 12px/1 system-ui,-apple-system,Segoe UI,Roboto,sans-serif;color:#f2f2f2;background:rgba(18,18,20,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.12);border-radius:999px;box-shadow:0 8px 24px -10px rgba(0,0,0,.6);opacity:0;transform:translateY(8px);transition:opacity .5s,transform .5s,border-color .2s}
+#c360-sello.c360-on{opacity:.88;transform:none}
+#c360-sello:hover{opacity:1;border-color:rgba(255,122,0,.6)}
+#c360-sello a{display:flex;align-items:center;gap:6px;text-decoration:none;color:inherit}
+#c360-sello .c360-dot{width:7px;height:7px;border-radius:50%;background:#ff7a00;box-shadow:0 0 8px #ff7a00;flex:0 0 auto}
+#c360-sello b{color:#ff7a00;font-weight:800}
+#c360-x{margin-left:4px;width:16px;height:16px;line-height:14px;text-align:center;border:0;border-radius:50%;background:transparent;color:#9a9a9a;font-size:14px;cursor:pointer;padding:0}
+#c360-x:hover{color:#fff}
+@media(prefers-reduced-motion:reduce){#c360-sello{transition:none}}
+</style>
+<script>
+(function(){try{if(localStorage.getItem('c360sello')==='off')return}catch(e){}
+var s=document.getElementById('c360-sello');if(!s)return;s.hidden=false;
+setTimeout(function(){s.classList.add('c360-on')},1200);
+var x=document.getElementById('c360-x');x&&x.addEventListener('click',function(ev){ev.preventDefault();ev.stopPropagation();s.remove();try{localStorage.setItem('c360sello','off')}catch(e){}})})();
+</script>
 </body>
 </html>
